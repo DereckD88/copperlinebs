@@ -1,0 +1,10 @@
+project_id = "copperline-business-suite"
+
+[functions.issue-client-link]
+verify_jwt = true
+[functions.revoke-client-link]
+verify_jwt = true
+[functions.read-client-portal]
+verify_jwt = false
+[functions.send-email]
+verify_jwt = true

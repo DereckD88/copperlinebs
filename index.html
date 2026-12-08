@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111015"><meta name="description" content="Copperline Business Suite — manage clients, projects, quotes, payments and customer communications."><title>Copperline Business Suite</title><link rel="stylesheet" href="styles.css">
+<style>#copperlineAuth{display:none;position:fixed;inset:0;z-index:100;background:#100d13ed;place-items:center;padding:18px}.auth-card{width:min(440px,100%);background:#211e27;border:1px solid #51404a;border-radius:22px;padding:25px;box-shadow:0 24px 90px #000b}.auth-card h1{font-size:25px;margin:22px 0 5px}.auth-card form{display:grid;gap:12px;margin:20px 0}.auth-card label{display:grid;gap:6px;color:#c6b9b5;font-size:13px}.auth-card input{width:100%;background:#121016;border:1px solid #48404e;border-radius:11px;padding:12px;color:#fff}.auth-card #authMessage{color:#e9b58e;min-height:20px}.auth-card small{color:#a99d9b}</style>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar">
+  <a class="brand" href="#dashboard" aria-label="Copperline home"><span class="brand-mark">↗</span><span>COPPERLINE</span></a>
+  <div class="top-actions"><span class="save-indicator" id="saveIndicator">● Saved on this device</span><button class="btn small" id="cloudSignOut" hidden onclick="CopperlineCloud.signOut()">Sign out</button><button class="icon-btn" id="quickAddBtn" aria-label="Quick add">＋</button></div>
+</header>
+<div class="nav-wrap"><button class="nav-toggle" id="navToggle"><span><span class="muted">WORKSPACE</span><strong id="currentSection">Dashboard</strong></span><span>⌄</span></button><nav class="nav-menu" id="navMenu">
+<a href="#dashboard" data-page="dashboard">▦ <span>Dashboard</span></a><a href="#clients" data-page="clients">♙ <span>Clients</span></a><a href="#projects" data-page="projects">▣ <span>Projects</span></a><a href="#quotes" data-page="quotes">▤ <span>Quotes & payments</span></a><a href="#tasks" data-page="tasks">☑ <span>Tasks</span></a><a href="#calendar" data-page="calendar">▦ <span>Calendar & scheduling</span></a><a href="#contracts" data-page="contracts">▧ <span>Contracts</span></a><a href="#email" data-page="email">✉ <span>Email center</span></a><a href="#portal" data-page="portal">◎ <span>Client portal</span></a><a href="#settings" data-page="settings">⚙ <span>Settings & backups</span></a>
+</nav></div>
+<main id="mainContent" class="main-content" aria-live="polite"></main>
+<footer> <span> COPPERLINE BUSINESS SUITE</span><span>Private workspace · Secure cloud workspace</span></footer>
+</div>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">Add new</h2><button class="icon-btn" id="closeModal" aria-label="Close">×</button></div><div id="modalBody"></div></section></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="cloud.js"></script>
+<script src="app.js"></script>
+</body></html>
